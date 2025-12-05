@@ -1,0 +1,79 @@
+ body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden; 
+        }
+        
+        
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -10; 
+        }
+
+       
+        .envelope-container {
+            transition: transform 0.5s ease-in-out;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 200px; 
+            background-color: #f7a2b3;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: height 0.8s ease-in-out, transform 0.5s ease-in-out; 
+            z-index: 10; 
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 100px 160px 100px 160px; 
+            border-color: #f08398 transparent transparent transparent; 
+            transform-origin: top;
+            transition: transform 0.8s ease-in-out, z-index 0.8s;
+            z-index: 5;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1; 
+        }
+        
+        .letter {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 300px;
+            height: auto; 
+            min-height: 180px; 
+            background-color: #fff; 
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            color: #d12f5a; 
+            font-size: 14px;
+            line-height: 1.5;
+            transform: translateY(180px);
+            transition: transform 0.8s ease-in-out, opacity 0.5s;
+            opacity: 0;
+            z-index: 3;
+            font-family: cursive;
+            text-align: center;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(10px); 
+            opacity: 1;
+            transition-delay: 0.4s; 
+        }
